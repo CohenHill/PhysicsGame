@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Launcher Upgrade Game</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/matter-js@0.19.0/build/matter.min.js"></script>
+</head>
+<body>
+  <div id="ui">
+    <h1>Launcher Upgrade</h1>
+    <div id="prestigePanel" style="background:#1a1a2e; padding:10px; border-radius:6px; margin-bottom:12px">
+      <div>💎 Prestige: <span id="prestigeCount">0</span></div>
+      <div style="font-size:11px; color:#aaa">2x per rebirth</div>
+      <button id="rebirthBtn" style="background:#ff6b6b; margin-top:8px">Rebirth (Reset for Prestige)</button>
+    </div>
+    <div id="stats">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; font-size:12px">
+        <div>💰 Money: <span id="money">0</span></div>
+        <div>⚡ Score: <span id="lastScore">0</span></div>
+        <div>🎯 Shots: <span id="shotCount">0</span></div>
+        <div>⏱️ Time: <span id="time">0.00</span>s</div>
+      </div>
+    </div>
+    <div id="multiplierStats" style="background:#0b3020; padding:8px; border-radius:6px; margin:8px 0; font-size:11px">
+      <div>Income: <span id="multIncome">1.0</span>x | Shots: <span id="multShots">1.0</span>x</div>
+    </div>
+    <div id="controls">
+      <label>Hood Angle: <input id="hood" type="range" min="-5" max="45" value="15"> <span id="hoodVal">15</span>°</label>
+      <label>Launcher Speed (RPM): <input id="speed" type="range" min="1000" max="6000" value="3000" step="10"> <span id="speedVal">3000</span></label>
+      <button id="launchBtn">Launch</button>
+      <button id="resetBtn">Reset Ball</button>
+    </div>
+    <div id="upgradeTabs">
+      <button class="tab-btn active" data-tab="launcher">Launcher</button>
+      <button class="tab-btn" data-tab="materials">Materials</button>
+      <button class="tab-btn" data-tab="efficiency">Efficiency</button>
+      <button class="tab-btn" data-tab="multipliers">Multipliers</button>
+      <button class="tab-btn" data-tab="passive">Passive</button>
+      <button class="tab-btn" data-tab="prestige">Prestige</button>
+    </div>
+    
+    <div id="launcher" class="tab-content active"></div>
+    <div id="materials" class="tab-content"></div>
+    <div id="efficiency" class="tab-content"></div>
+    <div id="multipliers" class="tab-content"></div>
+    <div id="passive" class="tab-content"></div>
+    <div id="prestige" class="tab-content"></div>
+
+    <div id="tweaks" style="margin-top:12px; border-top:1px solid #444; padding-top:8px">
+      <h3>Tweaks</h3>
+      <div id="rollerControls" style="display:none">
+        <label>Top Roller Spin (RPM): <input id="topRoller" type="range" min="-6000" max="6000" value="0" step="10"><span id="topVal">0</span></label>
+        <label>Bottom Roller Speed: <input id="botRoller" type="range" min="-6000" max="6000" value="0" step="10"><span id="botVal">0</span></label>
+      </div>
+      <div id="volleyControls" style="display:none">
+        <label>Volley Size: <input id="volleySize" type="range" min="1" max="200" value="10" step="1"> <span id="volleySizeVal">10</span></label>
+        <label>Volley Rate (ms): <input id="volleyRate" type="range" min="30" max="500" value="100" step="10"> <span id="volleyRateVal">100</span></label>
+        <button id="fireVolley">Fire Volley</button>
+      </div>
+      <div id="autoControls" style="display:none">
+        <p><strong>Auto-Systems</strong></p>
+        <label><input id="autoAimToggle" type="checkbox" checked> Auto-Hood Aiming</label>
+        <label><input id="autoRPMToggle" type="checkbox" checked> Auto-RPM Tuning</label>
+      </div>
+    </div>
+
+  </div>
+
+  <div id="game">
+    <canvas id="world"></canvas>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
